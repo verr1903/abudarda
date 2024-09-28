@@ -15,6 +15,15 @@
                     <a class="cta-btn" href="#about">
                         Isi form pendaftaran
                     </a>
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                 </div><!-- End Carousel Container -->
             </div><!-- End Carousel Item -->
         </div>
@@ -35,6 +44,7 @@
                         <div class="card-body">
                             <div class="alert alert-psb alert-success alert-dismissible fade show d-none"
                                 role="alert">
+
                                 <strong>Berhasil!</strong> Data Calon Santri Berhasil Dikirim.
                                 <button type="button" class="btn-close" data-bs-dismiss="alert"
                                     aria-label="Close"></button>
@@ -47,12 +57,14 @@
                                     <input type="hidden" name="email" value="{{ Auth::user()->email }}">
 
                                     <!-- Nama Lengkap dan NIK -->
+                                    <!-- Nama Lengkap -->
                                     <div class="card py-2">
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <label for="Nama_Lengkap" class="form-label">Nama Lengkap</label>
                                                 <input type="text" name="nama_lengkap" class="form-control"
-                                                    id="Nama_Lengkap" placeholder="Masukkan nama lengkap Anda">
+                                                    id="Nama_Lengkap" value="{{ old('nama_lengkap') }}"
+                                                    placeholder="Masukkan nama lengkap Anda">
                                                 @error('nama_lengkap')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -60,14 +72,15 @@
                                         </div>
                                     </div>
 
-                                    <!-- NISN SISWA dan Tempat Lahir -->
+                                    <!-- NISN SISWA dan NIK -->
                                     <div class="card py-2">
                                         <div class="row">
                                             <div class="col-md-6 mt-1">
                                                 <label for="NISN_SISWA" class="form-label">NISN (Nomor Induk Siswa
                                                     Nasional)</label>
                                                 <input type="text" name="nisn" class="form-control"
-                                                    id="NISN_SISWA" placeholder="Masukkan NISN Anda">
+                                                    id="NISN_SISWA" value="{{ old('nisn') }}"
+                                                    placeholder="Masukkan NISN Anda">
                                                 @error('nisn')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -76,7 +89,7 @@
                                                 <label for="NIK" class="form-label">NIK (Nomor Induk
                                                     Kependudukan)</label>
                                                 <input type="text" name="nik" class="form-control" id="NIK"
-                                                    placeholder="Masukkan NIK Anda">
+                                                    value="{{ old('nik') }}" placeholder="Masukkan NIK Anda">
                                                 @error('nik')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -84,21 +97,22 @@
                                         </div>
                                     </div>
 
+                                    <!-- Tempat Lahir dan Tanggal Lahir -->
                                     <div class="card py-2">
                                         <div class="row">
                                             <div class="col-md-6 mt-1">
                                                 <label for="Tempat_Lahir" class="form-label">Tempat Lahir</label>
                                                 <input type="text" name="tempat_lahir" class="form-control"
-                                                    id="Tempat_Lahir" placeholder="Masukkan tempat lahir Anda">
+                                                    id="Tempat_Lahir" value="{{ old('tempat_lahir') }}"
+                                                    placeholder="Masukkan tempat lahir Anda">
                                                 @error('tempat_lahir')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
                                             </div>
-                                            <!-- Tanggal Lahir -->
                                             <div class="col-6 mt-1">
                                                 <label for="Tanggal_Lahir" class="form-label">Tanggal Lahir</label>
                                                 <input type="date" name="tanggal_lahir" class="form-control"
-                                                    id="Tanggal_Lahir">
+                                                    id="Tanggal_Lahir" value="{{ old('tanggal_lahir') }}">
                                                 @error('tanggal_lahir')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -106,8 +120,8 @@
                                         </div>
                                     </div>
 
+                                    <!-- Alamat -->
                                     <div class="card py-2">
-                                        <!-- Alamat -->
                                         <div class="col-12 mt-1">
                                             <label for="Alamat" class="form-label">Alamat Tempat Tinggal</label>
                                             <textarea name="alamat" class="form-control" id="Alamat" placeholder="Masukkan alamat lengkap Anda">{{ old('alamat') }}</textarea>
@@ -117,13 +131,14 @@
                                         </div>
                                     </div>
 
+                                    <!-- Provinsi, Kabupaten/Kota, Kecamatan, Desa/Kelurahan -->
                                     <div class="card py-2">
-                                        <!-- Provinsi, Kabupaten/Kota, Kecamatan, Desa/Kelurahan -->
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <label for="Provinsi" class="form-label">Provinsi</label>
                                                 <input type="text" name="provinsi" class="form-control"
-                                                    id="Provinsi" placeholder="Masukkan provinsi tempat tinggal">
+                                                    id="Provinsi" value="{{ old('provinsi') }}"
+                                                    placeholder="Masukkan provinsi tempat tinggal">
                                                 @error('provinsi')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -131,30 +146,33 @@
                                             <div class="col-md-6">
                                                 <label for="Kabupaten_Kota" class="form-label">Kabupaten/Kota</label>
                                                 <input type="text" name="kabupaten_kota" class="form-control"
-                                                    id="Kabupaten_Kota"
+                                                    id="Kabupaten_Kota" value="{{ old('kabupaten_kota') }}"
                                                     placeholder="Masukkan kabupaten/kota tempat tinggal">
                                                 @error('kabupaten_kota')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
                                             </div>
-                                            <div class="col-md-6">
-                                                <label for="Kecamatan" class="form-label">Kecamatan</label>
-                                                <input type="text" name="kecamatan" class="form-control"
-                                                    id="Kecamatan" placeholder="Masukkan kecamatan tempat tinggal">
-                                                @error('kecamatan')
-                                                    <div class="text-danger">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="Desa_Kelurahan" class="form-label">Desa/Kelurahan</label>
-                                                <input type="text" name="desa_kelurahan" class="form-control"
-                                                    id="Desa_Kelurahan"
-                                                    placeholder="Masukkan desa/kelurahan tempat tinggal">
-                                                @error('desa_kelurahan')
-                                                    <div class="text-danger">{{ $message }}</div>
-                                                @enderror
-                                            </div>
+                                            <!-- Tambahkan field lainnya dengan cara yang sama -->
                                         </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="Kecamatan" class="form-label">Kecamatan</label>
+                                        <input type="text" name="kecamatan" class="form-control" id="Kecamatan"
+                                            placeholder="Masukkan kecamatan tempat tinggal"
+                                            value="{{ old('kecamatan') }}">
+                                        @error('kecamatan')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="Desa_Kelurahan" class="form-label">Desa/Kelurahan</label>
+                                        <input type="text" name="desa_kelurahan" class="form-control"
+                                            id="Desa_Kelurahan" placeholder="Masukkan desa/kelurahan tempat tinggal"
+                                            value="{{ old('desa_kelurahan') }}">
+                                        @error('desa_kelurahan')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
 
                                     <div class="card py-2">
@@ -163,7 +181,8 @@
                                             <div class="col-md-6">
                                                 <label for="Asal_Sekolah" class="form-label">Asal Sekolah</label>
                                                 <input type="text" name="asal_sekolah" class="form-control"
-                                                    id="Asal_Sekolah" placeholder="Masukkan nama sekolah asal">
+                                                    id="Asal_Sekolah" placeholder="Masukkan nama sekolah asal"
+                                                    value="{{ old('asal_sekolah') }}">
                                                 @error('asal_sekolah')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -173,20 +192,23 @@
                                                     Asal</label>
                                                 <input type="text" name="provinsi_sekolah_asal"
                                                     class="form-control" id="Provinsi_Sekolah_Asal"
-                                                    placeholder="Masukkan provinsi sekolah asal">
+                                                    placeholder="Masukkan provinsi sekolah asal"
+                                                    value="{{ old('provinsi_sekolah_asal') }}">
                                                 @error('provinsi_sekolah_asal')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
                                             </div>
                                         </div>
                                         <!-- Kabupaten/Kota Sekolah Asal dan Kecamatan Sekolah Asal -->
-                                        <div class="row">
+                                        <div class="row mt-4">
                                             <div class="col-md-6">
                                                 <label for="Kabupaten_Kota_Sekolah_Asal"
-                                                    class="form-label">Kabupaten/Kota Sekolah Asal</label>
+                                                    class="form-label">Kabupaten/Kota Sekolah
+                                                    Asal</label>
                                                 <input type="text" name="kabupaten_kota_sekolah_asal"
                                                     class="form-control" id="Kabupaten_Kota_Sekolah_Asal"
-                                                    placeholder="Masukkan kabupaten/kota sekolah asal">
+                                                    placeholder="Masukkan kabupaten/kota sekolah asal"
+                                                    value="{{ old('kabupaten_kota_sekolah_asal') }}">
                                                 @error('kabupaten_kota_sekolah_asal')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -196,7 +218,8 @@
                                                     Sekolah Asal</label>
                                                 <input type="text" name="kecamatan_sekolah_asal"
                                                     class="form-control" id="Kecamatan_Sekolah_Asal"
-                                                    placeholder="Masukkan kecamatan sekolah asal">
+                                                    placeholder="Masukkan kecamatan sekolah asal"
+                                                    value="{{ old('kecamatan_sekolah_asal') }}">
                                                 @error('kecamatan_sekolah_asal')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -209,8 +232,9 @@
                                             <!-- Tahun Lulus -->
                                             <div class="col-md-6">
                                                 <label for="Tahun_Lulus" class="form-label">Tahun Lulus</label>
-                                                <input type="number" name="tahun_lulus" class="form-control"
-                                                    id="Tahun_Lulus" placeholder="Masukkan tahun lulus sekolah">
+                                                <input type="text" name="tahun_lulus" class="form-control"
+                                                    id="Tahun_Lulus" placeholder="Masukkan tahun lulus sekolah"
+                                                    value="{{ old('tahun_lulus') }}">
                                                 @error('tahun_lulus')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -220,7 +244,8 @@
                                             <div class="col-md-6">
                                                 <label for="Upload_Ijazah" class="form-label">Upload Ijazah</label>
                                                 <input type="file" name="upload_ijazah" class="form-control"
-                                                    id="Upload_Ijazah" placeholder="Pilih file ijazah untuk diunggah">
+                                                    id="Upload_Ijazah" placeholder="Pilih file ijazah untuk diunggah"
+                                                    value="{{ old('upload_ijazah') }}">
                                                 @error('upload_ijazah')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -234,7 +259,8 @@
                                             <div class="col-md-6">
                                                 <label for="Nama_Ayah" class="form-label">Nama Ayah</label>
                                                 <input type="text" name="nama_ayah" class="form-control"
-                                                    id="Nama_Ayah" placeholder="Masukkan nama lengkap ayah">
+                                                    id="Nama_Ayah" placeholder="Masukkan nama lengkap ayah"
+                                                    value="{{ old('nama_ayah') }}">
                                                 @error('nama_ayah')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -262,7 +288,8 @@
                                             <div class="col-md-6">
                                                 <label for="Pekerjaan_Ayah" class="form-label">Pekerjaan Ayah</label>
                                                 <input type="text" name="pekerjaan_ayah" class="form-control"
-                                                    id="Pekerjaan_Ayah" placeholder="Masukkan pekerjaan ayah">
+                                                    id="Pekerjaan_Ayah" placeholder="Masukkan pekerjaan ayah"
+                                                    value="{{ old('pekerjaan_ayah') }}">
                                                 @error('pekerjaan_ayah')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -291,7 +318,8 @@
                                         <div class="col-12">
                                             <label for="No_Hp_WA_Ayah" class="form-label">No Hp/WA Ayah</label>
                                             <input type="tel" name="no_hp_ayah" class="form-control"
-                                                id="No_Hp_WA_Ayah" placeholder="Masukkan nomor HP/WA ayah">
+                                                id="No_Hp_WA_Ayah" placeholder="Masukkan nomor HP/WA ayah"
+                                                value="{{ old('no_hp_ayah') }}">
                                             @error('no_hp_ayah')
                                                 <div class="text-danger">{{ $message }}</div>
                                             @enderror
@@ -304,7 +332,8 @@
                                             <div class="col-md-6">
                                                 <label for="Nama_Ibu" class="form-label">Nama Ibu</label>
                                                 <input type="text" name="nama_ibu" class="form-control"
-                                                    id="Nama_Ibu" placeholder="Masukkan nama lengkap ibu">
+                                                    id="Nama_Ibu" placeholder="Masukkan nama lengkap ibu"
+                                                    value="{{ old('nama_ibu') }}">
                                                 @error('nama_ibu')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -332,7 +361,8 @@
                                             <div class="col-md-6">
                                                 <label for="Pekerjaan_Ibu" class="form-label">Pekerjaan Ibu</label>
                                                 <input type="text" name="pekerjaan_ibu" class="form-control"
-                                                    id="Pekerjaan_Ibu" placeholder="Masukkan pekerjaan ibu">
+                                                    id="Pekerjaan_Ibu" placeholder="Masukkan pekerjaan ibu"
+                                                    value="{{ old('pekerjaan_ibu') }}">
                                                 @error('pekerjaan_ibu')
                                                     <div class="text-danger">{{ $message }}</div>
                                                 @enderror
@@ -361,7 +391,8 @@
                                         <div class="col-12">
                                             <label for="No_Hp_WA_Ibu" class="form-label">No Hp/WA Ibu</label>
                                             <input type="tel" name="no_hp_ibu" class="form-control"
-                                                id="No_Hp_WA_Ibu" placeholder="Masukkan nomor HP/WA ibu">
+                                                id="No_Hp_WA_Ibu" placeholder="Masukkan nomor HP/WA ibu"
+                                                value="{{ old('no_hp_ibu') }}">
                                             @error('no_hp_ibu')
                                                 <div class="text-danger">{{ $message }}</div>
                                             @enderror
@@ -375,7 +406,8 @@
                                                 5</label>
                                             <input type="file" name="upload_rapor_kelas_5" class="form-control"
                                                 id="Upload_Rapor_Kelas_5"
-                                                placeholder="Pilih file rapor kelas 5 untuk diunggah">
+                                                placeholder="Pilih file rapor kelas 5 untuk diunggah"
+                                                value="{{ old('upload_rapor_kelas_5') }}">
                                             @error('upload_rapor_kelas_5')
                                                 <div class="text-danger">{{ $message }}</div>
                                             @enderror
@@ -399,10 +431,10 @@
                                         <div class="col-12">
                                             <label for="Jumlah_Hafalan" class="form-label">Jumlah Hafalan
                                                 Al-Quran</label>
-                                            <input type="number" name="jumlah_hafalan"
+                                            <input type="text" name="jumlah_hafalan"
                                                 class="form-control @error('jumlah_hafalan') is-invalid @enderror"
-                                                id="Jumlah_Hafalan"
-                                                placeholder="Masukkan jumlah juz hafalan Al-Quran">
+                                                id="Jumlah_Hafalan" placeholder="Masukkan jumlah juz hafalan Al-Quran"
+                                                value="{{ old('jumlah_hafalan') }}">
                                             @error('jumlah_hafalan')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -425,32 +457,21 @@
                                     <div class="card py-2">
                                         <!-- Prodi yang Dipilih -->
                                         <div class="row">
-                                            <div class="col-md-6">
-                                                <label for="Prodi_yang_Dipilih" class="form-label">Program Studi yang
-                                                    Dipilih</label>
-                                                <input type="text" name="prodi_dipilih"
-                                                    class="form-control @error('prodi_dipilih') is-invalid @enderror"
-                                                    id="Prodi_yang_Dipilih"
-                                                    placeholder="Masukkan nama program studi yang dipilih">
-                                                @error('prodi_dipilih')
-                                                    <div class="invalid-feedback">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="Jenis_Prodi" class="form-label">Jenis Program
-                                                    Studi</label>
-                                                <select name="jenis_prodi"
-                                                    class="form-select @error('jenis_prodi') is-invalid @enderror"
-                                                    id="Jenis_Prodi">
-                                                    <option value="">Pilih Jenis Program Studi</option>
+                                            <div class="col-md-12">
+                                                <label for="prodi_dipilih" class="form-label">Jenis Prodi</label>
+                                                <select name="prodi_dipilih"
+                                                    class="form-select @error('prodi_dipilih') is-invalid @enderror"
+                                                    id="prodi_dipilih">
+                                                    <option value="">Pilih Jenis Prodi</option>
                                                     <option value="Reguler"
-                                                        {{ old('jenis_prodi') == 'Reguler' ? 'selected' : '' }}>Reguler
+                                                        {{ old('prodi_dipilih') == 'Reguler' ? 'selected' : '' }}>
+                                                        Reguler
                                                     </option>
                                                     <option value="Takhasuss"
-                                                        {{ old('jenis_prodi') == 'Takhasuss' ? 'selected' : '' }}>
+                                                        {{ old('prodi_dipilih') == 'Takhasuss' ? 'selected' : '' }}>
                                                         Takhasuss</option>
                                                 </select>
-                                                @error('jenis_prodi')
+                                                @error('prodi_dipilih')
                                                     <div class="invalid-feedback">{{ $message }}</div>
                                                 @enderror
                                             </div>
@@ -463,7 +484,8 @@
                                             <label for="Penandatangan" class="form-label">Nama Penandatangan</label>
                                             <input type="text" name="penandatangan"
                                                 class="form-control @error('penandatangan') is-invalid @enderror"
-                                                id="Penandatangan" placeholder="Masukkan nama penandatangan">
+                                                id="Penandatangan" placeholder="Masukkan nama penandatangan"
+                                                value="{{ old('penandatangan') }}">
                                             @error('penandatangan')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -479,7 +501,8 @@
                                                 <input type="file" name="foto_3x4"
                                                     class="form-control @error('foto_3x4') is-invalid @enderror"
                                                     id="Foto_Ukuran_3x4"
-                                                    placeholder="Pilih file foto ukuran 3x4 untuk diunggah">
+                                                    placeholder="Pilih file foto ukuran 3x4 untuk diunggah"
+                                                    value="old('foto_3x4') }}">
                                                 @error('foto_3x4')
                                                     <div class="invalid-feedback">{{ $message }}</div>
                                                 @enderror
@@ -492,7 +515,8 @@
                                                 <input type="file" name="upload_kk"
                                                     class="form-control @error('upload_kk') is-invalid @enderror"
                                                     id="Upload_Kartu_Keluarga"
-                                                    placeholder="Pilih file kartu keluarga untuk diunggah">
+                                                    placeholder="Pilih file kartu keluarga untuk diunggah"
+                                                    {{ old('upload_kk') }}>
                                                 @error('upload_kk')
                                                     <div class="invalid-feedback">{{ $message }}</div>
                                                 @enderror
@@ -505,7 +529,8 @@
                                                 <input type="file" name="upload_akte"
                                                     class="form-control @error('upload_akte') is-invalid @enderror"
                                                     id="Upload_Akte_Kelahiran"
-                                                    placeholder="Pilih file akte kelahiran untuk diunggah">
+                                                    placeholder="Pilih file akte kelahiran untuk diunggah"
+                                                    {{ old('upload_akte') }}>
                                                 @error('upload_akte')
                                                     <div class="invalid-feedback">{{ $message }}</div>
                                                 @enderror
@@ -577,7 +602,7 @@
                     <iframe class="maps" src="{{ $HeaderFooter->link_maps }}" width="100%" height="250"
                         style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>   
+                    </iframe>
                 </div>
             </div>
         </div>

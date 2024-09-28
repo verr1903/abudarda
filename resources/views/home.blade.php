@@ -1,6 +1,6 @@
 <x-layout-official>
     <!-- hero -->
-    <section id="hero" class="hero section dark-background">
+    <section id="hero" class="hero section dark-background mb-5">
 
         <div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
 
@@ -32,6 +32,25 @@
     </section>
     <!-- /Hero Section -->
 
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section dark-background mt-5">
+
+        <img src="{{ asset('assets/img/hero-carousel/1.jpg') }}" alt="">
+
+        <div class="container">
+            <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
+                <div class="col-xl-10">
+                    <div class="text-center">
+                        <h3>{{ $psb->judul }}</h3>
+                        <p><?= htmlspecialchars_decode($psb['keterangan']) ?></p>
+                        <a class="cta-btn" href="psb">Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section><!-- /Call To Action Section -->
+
     <!-- Berita -->
     <section id="berita" class="berita section" style="padding-bottom: 0px;">
         <!-- Section Title -->
@@ -41,8 +60,7 @@
         <div class="container">
             <div class="row">
                 <!-- Bagian Kiri (Berita) -->
-                <!-- Bagian Kiri (Berita) -->
-                <div class="col-lg-8 col-md-6 col-sm-12"style="padding-right: 40px;">
+                <div class="col-lg-8 col-md-6 col-sm-12" style="padding-right: 40px;">
                     <div class="row">
                         @if (count($berita) > 2)
                             <div id="newsCarousel" class="carousel slide" data-bs-ride="carousel"
@@ -66,6 +84,44 @@
                                                                 <p class="card-text text-start"
                                                                     style="text-align: justify;">{!! htmlspecialchars_decode($beritas['deskripsi']) !!}
                                                                 </p>
+                                                                <a class="" data-bs-toggle="modal"
+                                                                    data-bs-target="#exampleModal{{ $beritas->id }}">
+                                                                    Selengkapnya<i class="bi bi-arrow-right"
+                                                                        style="text-color: var(--accent-color);"></i>
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Modal -->
+                                                    <div class="modal fade" id="exampleModal{{ $beritas->id }}"
+                                                        tabindex="-1" aria-labelledby="exampleModalLabel"
+                                                        aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                                                                        {{ $beritas->judul }}</h1>
+                                                                    <button type="button" class="btn-close"
+                                                                        data-bs-dismiss="modal"
+                                                                        aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    <div class="row">
+                                                                        <div class="col-lg-4">
+                                                                            <img src="{{ asset('assets/img/berita/' . $beritas->gambar) }}"
+                                                                                class="img-fluid justify-content-center align-item-center"
+                                                                                alt="">
+                                                                        </div>
+                                                                        <div class="col-md-8">
+                                                                            <p>{!! htmlspecialchars_decode($beritas['deskripsi']) !!}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-secondary"
+                                                                        data-bs-dismiss="modal">Close</button>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -100,6 +156,42 @@
                                                 <h4 class="card-title text-start">{{ $beritas->judul }}</h4>
                                                 <p class="card-text text-start" style="text-align: justify;">
                                                     {!! htmlspecialchars_decode($beritas['deskripsi']) !!}</p>
+                                                <a class="" data-bs-toggle="modal"
+                                                    data-bs-target="#exampleModal{{ $beritas->id }}">
+                                                    Selengkapnya<i class="bi bi-arrow-right"
+                                                        style="text-color: var(--accent-color);"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Modal -->
+                                    <div class="modal fade" id="exampleModal{{ $beritas->id }}" tabindex="-1"
+                                        aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h1 class="modal-title fs-5" id="exampleModalLabel">
+                                                        {{ $beritas->judul }}</h1>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="row">
+                                                        <div class="col-lg-4">
+                                                            <img src="{{ asset('assets/img/berita/' . $beritas->gambar) }}"
+                                                                class="img-fluid justify-content-center align-item-center"
+                                                                alt="">
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <p>{!! htmlspecialchars_decode($beritas['deskripsi']) !!}</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">Close</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -118,11 +210,10 @@
                                 <i class="bi bi-clipboard-fill"></i> Pengumuman
                             </h4>
                         </div>
-
                         <div class="card-body">
                             <!-- Daftar Pengumuman -->
                             <ul class="list-group list-group-flush">
-                                @foreach ($pengumuman as $item)
+                                @foreach ($pengumuman->reverse() as $item)
                                     <li class="list-group-item d-flex align-items-center"
                                         style="background-color: #ffffff; color: #394047;">
                                         <i class="bi bi-folder2-open" style="color: #b3c8cf;"></i>
@@ -133,13 +224,12 @@
                                         </a>
                                     </li>
                                 @endforeach
+
                             </ul>
                         </div>
                     </div>
                 </div>
-
             </div>
-
         </div>
     </section>
     <!-- Berita -->
@@ -235,8 +325,11 @@
                     <!-- Add col-6 and d-flex justify-content-center -->
                     <div class="stats-item text-center"> <!-- Add text-center -->
                         <i class="bi bi-calendar"></i>
-                        <span data-purecounter-start="0" data-purecounter-end=" {{ $tentang->tahun_ajaran }}"
-                            data-purecounter-duration="1" class="purecounter"></span>
+                        <span
+                            style="color: var(--heading-color);font-size: 40px;line-height: 40px;
+    display: block;
+    font-weight: 500;
+    margin-left: 80px;">{{ $tentang->tahun_ajaran }}</span>
                         <p><span>Tahun: </span><strong>Ajaran</strong></p>
                     </div>
                 </div><!-- End Stats Item -->
@@ -307,24 +400,7 @@
 
 
 
-    <!-- Call To Action Section -->
-    <section id="call-to-action" class="call-to-action section dark-background">
 
-        <img src="{{ asset('assets/img/hero-carousel/1.jpg') }}" alt="">
-
-        <div class="container">
-            <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
-                <div class="col-xl-10">
-                    <div class="text-center">
-                        <h3>{{ $psb->judul }}</h3>
-                        <p><?= htmlspecialchars_decode($psb['keterangan']) ?></p>
-                        <a class="cta-btn" href="psb">Selengkapnya</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </section><!-- /Call To Action Section -->
 
 
 
@@ -387,7 +463,7 @@
                                             </div>
                                             <div class="col-md-8">
 
-                                                <p><?= htmlspecialchars_decode($fasilitass['deskripsi']) ?></p>
+                                                <?= htmlspecialchars_decode($fasilitass['deskripsi']) ?>
                                             </div>
                                         </div>
                                     </div>
@@ -422,7 +498,7 @@
                                 alt="{{ $kegiatans->judul }}">
                             <div class="portfolio-info">
                                 <a class="preview-link" data-bs-toggle="modal"
-                                    data-bs-target="#modal-{{ $index }}">
+                                    data-bs-target="#modals-{{ $index }}">
                                     <i class="bi bi-zoom-in"></i>
                                 </a>
                                 <p>{{ htmlspecialchars_decode($kegiatans->judul) }}</p>
@@ -431,13 +507,13 @@
                     </div>
 
                     <!-- Modal dengan ID unik berdasarkan $index -->
-                    <div class="modal fade" id="modal-{{ $index }}" tabindex="-1"
+                    <div class="modal fade" id="modals-{{ $index }}" tabindex="-1"
                         aria-labelledby="modalLabel-{{ $index }}" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
                                     <h1 class="modal-title fs-5" id="modalLabel-{{ $index }}">
-                                        {{ $kegiatans->judul }}</h1>
+                                        {{ htmlspecialchars_decode($kegiatans->judul) }}</h1>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                         aria-label="Close"></button>
                                 </div>
@@ -445,12 +521,10 @@
                                     <div class="row">
                                         <div class="col-lg-4">
                                             <img src="{{ asset('assets/img/kegiatan/' . $kegiatans->gambar) }}"
-                                                class="img-fluid justify-content-center align-item-center"
-                                                alt="{{ $kegiatans->judul }}">
+                                                class="img-fluid" alt="{{ $kegiatans->judul }}">
                                         </div>
                                         <div class="col-md-8">
-
-                                            <p><?= htmlspecialchars_decode($kegiatans['deskripsi']) ?></p>
+                                            <p>{{ htmlspecialchars_decode($kegiatans->deskripsi) }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -467,7 +541,10 @@
     </section>
 
 
-    <section id="services" class="services section">
+
+    <section id="services" class="services section" style="
+    padding-bottom: 0px;
+">
 
         <!-- Section Title -->
         <div class="container section-title" data-aos="fade-up">
@@ -476,7 +553,6 @@
         </div><!-- End Section Title -->
 
         <div class="container">
-
             <div class="row gy-4">
                 @foreach ($prestasi as $index => $prestasis)
                     <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
@@ -486,35 +562,36 @@
                         </div>
                         <div>
                             <h4 class="title">{{ $prestasis->judul }}</h4>
-                            <p class="description"><?= htmlspecialchars_decode($prestasis['deskripsi']) ?></p>
+                            <p class="description">{{ htmlspecialchars_decode($prestasis->deskripsi) }}</p>
                             <!-- Button trigger modal -->
-                            <a class="" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                Selengkapnya<i class="bi bi-arrow-right" style="text-color: var(--accent-color);"></i>
+                            <a class="" data-bs-toggle="modal"
+                                data-bs-target="#modalLabels-{{ $index }}"
+                                style="cursor: pointer; text-decoration: none; color: var(--accent-color);">
+                                Selengkapnya <i class="bi bi-arrow-right"></i>
                             </a>
                         </div>
                     </div>
 
                     <!-- Modal -->
-                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-                        aria-hidden="true">
+                    <div class="modal fade" id="modalLabels-{{ $index }}" tabindex="-1"
+                        aria-labelledby="exampleModalLabel-{{ $index }}" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h1 class="modal-title fs-5" id="exampleModalLabel">{{ $prestasis->judul }}</h1>
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel-{{ $index }}">
+                                        {{ $prestasis->judul }}</h1>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
                                         aria-label="Close"></button>
+
                                 </div>
                                 <div class="modal-body">
                                     <div class="row">
                                         <div class="col-lg-4">
-
                                             <img src="{{ asset('assets/img/prestasi/' . $prestasis->gambar) }}"
-                                                class="img-fluid justify-content-center align-item-center"
-                                                alt="">
+                                                class="img-fluid" alt="">
                                         </div>
                                         <div class="col-md-8">
-
-                                            <p><?= htmlspecialchars_decode($prestasis['deskripsi']) ?></p>
+                                            <p>{{ htmlspecialchars_decode($prestasis->deskripsi) }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -527,13 +604,12 @@
                     </div>
                 @endforeach
                 <!-- End Service Item -->
-
             </div>
-
         </div>
-
     </section>
     <!-- Services Section -->
+
+
 
     <section id="yayasan" class="about section">
 

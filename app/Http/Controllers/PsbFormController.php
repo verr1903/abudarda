@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\HeaderFooter;
 use App\Models\formpsb;
+use \App\Exports\ExportPsb;
+use \App\Imports\ImportPsb;
+use Excel;
 
 class PsbFormController extends Controller
 {
@@ -21,10 +24,10 @@ class PsbFormController extends Controller
         // Validasi data
         $request->validate([
             'nama_lengkap' => 'required|string|max:255',
-            'nisn' => 'required|numeric',
-            'nik' => 'required|numeric',
+            'nisn' => 'required|numeric|digits:10',
+            'nik' => 'required|numeric|digits:16',
             'tempat_lahir' => 'required|string|max:255',
-            'tanggal_lahir' => 'required|date',
+            'tanggal_lahir' => 'required|date|date_format:Y-m-d|before:-10 years',
             'alamat' => 'required|string',
             'provinsi' => 'required|string|max:255',
             'kabupaten_kota' => 'required|string|max:255',
@@ -64,7 +67,7 @@ class PsbFormController extends Controller
         // Tambahkan tanggal pendaftaran
         $data['tanggal_pendaftaran'] = now()->format('Y-m-d');
 
-        
+
         // Simpan file dengan metode move()
         if ($request->hasFile('upload_ijazah')) {
             $imageName = time() . '_ijazah.' . $request->file('upload_ijazah')->extension();
@@ -103,5 +106,15 @@ class PsbFormController extends Controller
         } catch (\Exception $e) {
             return back()->withErrors(['msg' => 'Terjadi kesalahan: ' . $e->getMessage()]);
         }
+    }
+
+    // export excel
+    public function exportExcel()
+    {
+        return Excel::download(new ExportPsb, 'data_calon_santri.xlsx');
+    }
+    public function importExcel(Request $request)
+    {
+        Excel::import(new ImportPsb, $request->file('datasantri'));
     }
 }

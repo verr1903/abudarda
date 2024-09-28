@@ -210,3 +210,10 @@ Route::get('auth/login-staff', function () {
 Route::get('auth/login-psb', function () {
     return view('auth.login-psb');
 });
+
+// export excel
+use App\Http\Controllers\FormPsbController;
+
+Route::get('/admin/formpsb/exportexcel', [Controllers\PsbFormController::class, 'exportExcel'])->name('admin.formpsb.exportexcel');
+Route::post('/admin/formpsb/importexcel', [Controllers\PsbFormController::class, 'importExcel'])->name('admin.formpsb.importexcel');
+
